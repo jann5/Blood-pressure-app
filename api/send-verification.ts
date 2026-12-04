@@ -1,4 +1,6 @@
 import nodemailer from "nodemailer";
+// @ts-expect-error plain JS helper shared with the Worker build
+import { smtpGetSocket } from "./_smtp-socket.js";
 
 type MailPurpose = "verify-email" | "password-reset";
 
@@ -77,7 +79,8 @@ export default async function handler(req: any, res: any) {
         user: smtpUser,
         pass: smtpPass,
       },
-    });
+      getSocket: smtpGetSocket,
+    } as any);
 
     await transporter.sendMail({
       from: `Ciśnieniomierz <${from}>`,

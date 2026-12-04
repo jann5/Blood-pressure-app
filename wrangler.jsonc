@@ -1,0 +1,14 @@
+{
+  // Cloudflare Workers since 4.12.2026 (before: Vercel, blood-pressure-app). Build: npx vite build, deploy: npx wrangler deploy.
+  "name": "blood-pressure-app",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "account_id": "bc4b934c0a20d94ee4a63872ca010690",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+  "observability": { "enabled": true }
+  // Secrets, only through `npx wrangler secret put <NAME>`: MAIL_BRIDGE_TOKEN, SMTP_PASS (optional: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_FROM_EMAIL).
+  // The Convex env MAIL_BRIDGE_URL must point to https://<this worker>/api/send-verification.
+}
